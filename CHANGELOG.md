@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-11-29
+
 ### Added
 
 - **A reference page for the MCP server.** `wiki/reference/mcp.md`, served as the `docs:///reference/mcp` resource, documents the MCP tools, the response shape, `txId` optimistic concurrency, project selection, user-defined op tools and the `docs:///` resources. The README now links to it instead of carrying the tool table ([#386](https://github.com/GenvidTechnologies/construct3-chef/issues/386)).
@@ -37,7 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **An `id` action or condition given `"params": {}` writes no `parameters` key** ([#364](https://github.com/GenvidTechnologies/construct3-chef/issues/364)), as the C3 editor does for a parameterless action or condition such as `destroy`. Before, the recipe wrote `"parameters": {}`, which the editor dropped on the next save. [#317](https://github.com/GenvidTechnologies/construct3-chef/issues/317) made the same change for an empty `params: []` on `call` and `custom-action`. The recipe reference now also documents `"after": -1` on `insert-actions` and `insert-conditions` and the `behavior` key on actions and conditions.
+- **An `id` action or condition given `"params": {}` writes no `parameters` key** ([#364](https://github.com/GenvidTechnologies/construct3-chef/issues/364)), as the C3 editor does for a parameterless action or condition such as `destroy`. Before, the recipe wrote `"parameters": {}`, which the editor dropped on the next save. [#317](https://github.com/GenvidTechnologies/construct3-chef/issues/317) made the same change for an empty `params: []` on `call` and `custom-action`. The recipe reference now also documents `"after": -1` on `insert-actions` and `insert-conditions` and the `behavior` key on actions and conditions. Known limitation: `patch-action-param` with an empty `params` still writes an empty `parameters` key ([#403](https://github.com/GenvidTechnologies/construct3-chef/issues/403)).
 - **`validate-recipe` and `apply-recipe` refuse a value that a boolean slot or a `"true"`/`"false"` choice slot cannot hold** ([#371](https://github.com/GenvidTechnologies/construct3-chef/issues/371)). This applies to CLI and MCP, dry-run and apply, and user-defined ops, in the slots a recipe writes: function-call arguments, custom-action arguments and built-in ACE parameters. Before, the recipe was accepted and the editor replaced the value on the next save. Known limitations: addon ACE parameters are not checked ([#394](https://github.com/GenvidTechnologies/construct3-chef/issues/394)), and call sites that a recipe turns boolean without writing them are not checked ([#396](https://github.com/GenvidTechnologies/construct3-chef/issues/396)).
 - **A native boolean written into a `"true"`/`"false"` choice is stored as the string** (for example the `value` of `set-boolean-eventvar`; [#371](https://github.com/GenvidTechnologies/construct3-chef/issues/371)). Since [#285](https://github.com/GenvidTechnologies/construct3-chef/issues/285) it was stored as a native boolean, which the C3 editor does not accept as an item there. Values already on disk are not repaired ([#395](https://github.com/GenvidTechnologies/construct3-chef/issues/395)).
 - **`sync-project` and `validate-project` no longer report a `project.c3proj`
@@ -1492,7 +1494,8 @@ Initial public release, extracted from the retired c3-mcp-server initiative.
 - `read-event-sids` matches condition and action content. ([#8](https://github.com/GenvidTechnologies/construct3-chef/issues/8))
 - The DSL extractor marks disabled conditions with `[DISABLED]`. ([#5](https://github.com/GenvidTechnologies/construct3-chef/issues/5))
 
-[Unreleased]: https://github.com/GenvidTechnologies/construct3-chef/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/GenvidTechnologies/construct3-chef/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/GenvidTechnologies/construct3-chef/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/GenvidTechnologies/construct3-chef/compare/v2.2.0...v3.0.0
 [2.2.0]: https://github.com/GenvidTechnologies/construct3-chef/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/GenvidTechnologies/construct3-chef/compare/v2.0.0...v2.1.0
