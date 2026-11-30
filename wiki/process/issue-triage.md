@@ -271,6 +271,7 @@ removes the overlap as a candidate. Fold an issue's label changes into one
 - Add area: `gh issue edit {id} --add-label "area:{a}"`
 - Remove area: `gh issue edit {id} --remove-label "area:{a}"`
 - Edit body (language fix / fill missing info): `gh issue edit {id} --body-file {tmpfile}` — the skill writes the approved new body to `{tmpfile}` first
+- Read back body: `gh issue view {id} --json body --jq .body | head -c -1 | cmp - {tmpfile}` — prints nothing and exits 0 when the stored body equals `{tmpfile}` byte for byte. `--jq` adds a final newline, so a `cmp` without `head -c -1` reports `EOF on {tmpfile}` for a body that matches: the first readback of [#416](https://github.com/GenvidTechnologies/construct3-chef/issues/416)'s triage rewrite did, and the same command with `head -c -1` matched
 - Comment: `gh issue comment {id} --body-file {tmpfile}` — the skill writes the comment text to `{tmpfile}` first, so backticks and other shell characters in the text reach the tracker unchanged
 - Flag needs-info: `gh issue edit {id} --add-label {needsInfoLabel}` (pair with a Comment saying what's missing) — here `{needsInfoLabel}` = `to refine`
 - Mark duplicate: `gh issue edit {id} --add-label duplicate` then `gh issue comment {id} --body "Duplicate of #{canonical}"`
