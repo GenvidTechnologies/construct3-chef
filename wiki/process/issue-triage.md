@@ -102,6 +102,13 @@ rewrite that replaces them, and check every triage draft for them before the
 write. #407 arrived naming a private repository, two of its issue numbers, a
 layout path and its game's type names; the triage rewrite replaced them.
 
+An issue filed before that rule can still carry private names, and it is not
+in the action set of a later run. #304 named a private repository, one of its
+issues, a file path and the project's object names until the triage of #419
+rewrote them. When the analyst reports private names in an issue outside the
+action set, propose the same body rewrite for that issue, with its own
+approval.
+
 ## What `triaged` does and does not assert
 
 `triaged` means the fields above are present and the issue has been deduplicated,
